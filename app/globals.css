@@ -1569,3 +1569,326 @@ p {
   border-color: #a3d97a;
   color: #ffffff;
 }
+
+/* Header wrapper: BYOM banner in flow, nav absolutely under it until it pins (Header.tsx) */
+.site-top {
+  position: relative;
+}
+.nav-under-banner {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+}
+
+/* BYOM banner (ByomBanner.tsx) */
+.byom {
+  --byom-grad: linear-gradient(135deg, #7abe4d, #2f8fd6);
+  position: relative;
+  color: #fff;
+  background:
+    radial-gradient(60% 140% at 5% 50%, rgba(122, 190, 77, 0.16), transparent 70%),
+    radial-gradient(50% 140% at 95% 50%, rgba(47, 143, 214, 0.18), transparent 70%),
+    #0a0f0a;
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg, #7abe4d, #2f8fd6) 1;
+  line-height: 1.2;
+}
+.byom-main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 1.25rem 2.5rem;
+}
+.byom-brand-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.byom-mark {
+  font-size: 6.5rem;
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  background: var(--byom-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.byom-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.byom-pill {
+  border: 1.5px solid #7abe4d;
+  border-radius: 999px;
+  padding: 0.15rem 0.8rem;
+  color: #a3d97a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.byom-sub {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.byom-headline {
+  margin-top: 0.9rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.byom-offer {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  gap: 1.75rem;
+  padding: 1rem 1.75rem;
+  border-radius: 14px;
+  border: 1.5px solid #7abe4d;
+  background: rgba(122, 190, 77, 0.06);
+}
+.byom-label {
+  color: #a3d97a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+.byom-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+.byom-list {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 2rem;
+  font-weight: 600;
+  text-decoration-color: #e05a5a;
+  text-decoration-thickness: 3px;
+}
+.byom-now {
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 0.95;
+  background: var(--byom-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.byom-deal {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+}
+.byom-badge {
+  white-space: nowrap;
+  background: #2d8cff;
+  color: #fff;
+  border-radius: 4px;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.byom-skel {
+  display: inline-block;
+  width: 3.2em;
+  height: 0.75em;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  animation: byomPulse 1.2s ease-in-out infinite;
+}
+.byom-skel.is-sm {
+  width: 1.2em;
+}
+@keyframes byomPulse {
+  50% { opacity: 0.5; }
+}
+.byom-rule {
+  align-self: stretch;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.byom-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+}
+.byom-item + .byom-item {
+  margin-top: 0.5rem;
+}
+.byom-item b {
+  color: #fff;
+  font-size: 1.1rem;
+}
+.byom-num {
+  min-width: 3.4rem;
+  color: #fff;
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.byom-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 330px;
+  text-align: center;
+}
+.byom-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 1rem 2rem;
+  background: linear-gradient(90deg, #7abe4d, #4fa8a0);
+  color: #0a0f0a;
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: filter 0.2s, transform 0.2s;
+}
+.byom-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+.byom-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.byom-note {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+}
+.byom-note.is-error {
+  color: #ff8a8a;
+}
+.byom-note.is-done {
+  color: #a3d97a;
+}
+.byom-note a {
+  color: inherit;
+  text-decoration: underline;
+}
+.byom-sports {
+  padding: 0.7rem 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.byom-sports-label {
+  color: #a3d97a;
+  font-weight: 700;
+}
+.byom-sports-sep {
+  margin: 0 0.75rem;
+  color: rgba(255, 255, 255, 0.3);
+}
+.byom-dot {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Tablet: CTA drops under brand and offer */
+@media (max-width: 1299.98px) {
+  .byom-main {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 1.25rem 1.5rem;
+  }
+  .byom-cta {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: center;
+    max-width: none;
+    width: 100%;
+    gap: 1.25rem;
+  }
+}
+
+/* Phone: stacked */
+@media (max-width: 767.98px) {
+  .byom-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+  }
+  .byom-mark {
+    font-size: 4.4rem;
+  }
+  .byom-headline {
+    font-size: 1.3rem;
+    margin-top: 0.6rem;
+  }
+  .byom-offer {
+    justify-self: stretch;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+  }
+  .byom-list {
+    font-size: 1.3rem;
+  }
+  .byom-now {
+    font-size: 3rem;
+  }
+  .byom-deal {
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    gap: 0.4rem;
+  }
+  .byom-num {
+    font-size: 1.9rem;
+    min-width: 2.4rem;
+  }
+  .byom-item {
+    font-size: 0.8rem;
+    gap: 0.6rem;
+  }
+  .byom-item b {
+    font-size: 0.95rem;
+  }
+  .byom-label {
+    font-size: 0.72rem;
+  }
+  .byom-cta {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .byom-btn {
+    width: 100%;
+    font-size: 1rem;
+  }
+  .byom-sports {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    padding: 0.6rem 0.75rem;
+  }
+  .byom-sports-label,
+  .byom-sports-sep {
+    display: block;
+  }
+  .byom-sports-sep {
+    display: none;
+  }
+}

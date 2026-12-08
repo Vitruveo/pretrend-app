@@ -1,11 +1,16 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import dynamic from 'next/dynamic';
 
 // RainbowKit connect button, client-only (wallet state has no server render).
 const ConnectWallet = dynamic(() => import('../web3/ConnectWallet'), { ssr: false });
+
+import ByomBanner from './ByomBanner';
+
+// BYOM promo banner, shown above the nav on every page. Set to false to remove it.
+const SHOW_BANNER = true;
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -15,15 +20,35 @@ export default function Header() {
   const cleanPath = pathname?.replace(/\/+$/, '') ?? '';
   const isAbout = ['/whitepaper', '/ols', '/examples'].includes(cleanPath);
 
+  // With the banner on, the nav sits absolutely just under it (correct before hydration, no
+  // measuring), and switches to fixed-top once the banner has scrolled out of view.
+  const bannerRef = useRef<HTMLDivElement>(null);
+  const [stuck, setStuck] = useState(!SHOW_BANNER);
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
+    const update = () => {
+      const h = bannerRef.current?.offsetHeight ?? 0;
+      setStuck(window.scrollY >= h);
+      setScrolled(window.scrollY > h + 50);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, []);
 
   return (
+    <div className="site-top">
+    {SHOW_BANNER && (
+      <div ref={bannerRef}>
+        <ByomBanner />
+      </div>
+    )}
     <nav
-      className={`navbar navbar-expand-md navbar-dark fixed-top ${
+      className={`navbar navbar-expand-md navbar-dark ${stuck ? 'fixed-top' : 'nav-under-banner'} ${
         scrolled || menuOpen ? 'bg-black' : 'bg-transparent'
       }`}
       style={{ transition: 'background 0.3s' }}
@@ -86,5 +111,6 @@ export default function Header() {
         </div>
       </div>
     </nav>
+    </div>
   );
 }
