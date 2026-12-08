@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import Header from '../components/Header';
+import Footer from '../components/Footer';
+import { MarketCards } from './_components/market-cards';
+
+export const metadata: Metadata = {
+  title: "Markets | Pretrend",
+  description: "Pretrend markets, live: pump.fun buy volume in 5-minute markets, Bitcoin in 15-minute markets, each resolved on the OLS trend of its window.",
+};
+
+export default function MarketsPage() {
+  return (
+    <>
+      <Header />
+      <main>
+        <section className="section-padding bg-dark-custom" style={{ paddingTop: '100px', paddingBottom: '60px' }}>
+          <div className="container-fluid px-3 px-md-4 px-xl-5">
+            <MarketCards />
+            <p className="text-muted-custom small text-center mb-0">
+              Pulses come from <a href="/trendpulse">TrendPulse</a>, the Pretrend oracle. Read how markets resolve on the <a href="/">home</a> page.
+            </p>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}

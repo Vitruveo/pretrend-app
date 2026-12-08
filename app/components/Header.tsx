@@ -51,10 +51,10 @@ export default function Header() {
         <div className={`navbar-collapse justify-content-end ${menuOpen ? 'show' : 'collapse'}`} id="navbarNav">
           <ul className="navbar-nav gap-md-4 align-items-md-center">
             <li className="nav-item" onClick={() => setMenuOpen(false)}>
-              <a className={`nav-link ${cleanPath === '/leaderboard' ? 'active' : ''}`} href="/leaderboard">Leaderboard</a>
+              <a className={`nav-link ${cleanPath.startsWith('/markets') ? 'active' : ''}`} href="/markets">Markets</a>
             </li>
             <li className="nav-item" onClick={() => setMenuOpen(false)}>
-              <a className={`nav-link ${cleanPath === '/protocol' ? 'active' : ''}`} href="/protocol">Protocol</a>
+              <a className={`nav-link ${cleanPath === '/leaderboard' ? 'active' : ''}`} href="/leaderboard">Leaderboard</a>
             </li>
             <li className="nav-item" onClick={() => setMenuOpen(false)}>
               <a className={`nav-link ${cleanPath === '/trendpulse' ? 'active' : ''}`} href="/trendpulse">TrendPulse</a>
